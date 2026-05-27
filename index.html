@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🕷️ ¡Feliz Cumpleaños, Migue! 🕸️</title>
+
+  <meta name="description" content="Una sorpresa épica de cumpleaños para Migue con estilo Spider-Man y mensaje cristiano." />
+  <meta property="og:title" content="🕷️ ¡Feliz Cumpleaños, Migue! 🕸️" />
+  <meta property="og:description" content="Toca el pastel y descubre una sorpresa épica." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="img/spiderman-bg.jpg" />
+
+  <style>
+    :root {
+      --rojo: #c8102e;
+      --azul: #003087;
+      --negro: #050505;
+      --dorado: #ffcc00;
+      --blanco: #ffffff;
+      --glass: rgba(0, 0, 0, 0.84);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: white;
+      background: linear-gradient(135deg, var(--rojo), var(--azul), #000);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 30%),
+        radial-gradient(circle at 85% 25%, rgba(255,255,255,0.06), transparent 22%),
+        radial-gradient(circle at 40% 80%, rgba(255,255,255,0.05), transparent 26%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .flash {
+      position: fixed;
+      inset: 0;
+      background: white;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4000;
+    }
+
+    .countdown-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 3500;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .countdown-number {
+      font-size: clamp(80px, 20vw, 180px);
+      font-weight: 900;
+      color: var(--dorado);
+      text-shadow:
+        0 0 15px rgba(255, 204, 0, 0.9),
+        0 0 35px rgba(200,16,46,0.8),
+        0 0 60px rgba(0,48,135,0.7);
+      transform: scale(0.7);
+      opacity: 0;
+    }
+
+    .countdown-text {
+      margin-top: 14px;
+      font-size: clamp(18px, 3vw, 28px);
+      color: white;
+      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    .intro {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.42), rgba(0,0,0,0.6)),
+        url('img/spiderman-bg.jpg') no-repeat center center / cover;
+      transition: opacity 1s ease;
+      z-index: 1;
+    }
+
+    .spiderman-logo {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 64px;
+      animation: pulse 2s infinite;
+      text-shadow: 0 0 18px red;
+      user-select: none;
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 3000;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: bold;
+      background: rgba(0,0,0,0.72);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.18);
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 15px rgba(255,255,255,0.10);
+    }
+
+    .music-btn:hover { transform: scale(1.04); }
+
+    .cake-container {
+      padding: 30px;
+      border-radius: 24px;
+      background: rgba(0, 0, 0, 0.30);
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.18);
+      cursor: pointer;
+      max-width: 92%;
+    }
+
+    .cake {
+      font-size: clamp(110px, 16vw, 170px);
+      transition: all 0.5s ease;
+      animation: floatCake 2.8s ease-in-out infinite;
+      user-select: none;
+      filter: drop-shadow(0 0 12px rgba(255,255,255,0.25));
+    }
+
+
+    .migue-name {
+      font-size: clamp(42px, 9vw, 110px);
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #ffffff;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 8px rgba(255,255,255,0.95),
+        0 0 18px rgba(255,204,0,0.95),
+        0 0 32px rgba(200,16,46,0.85),
+        0 0 52px rgba(0,48,135,0.75);
+      animation: migueGlow 1.8s ease-in-out infinite alternate, migueFloat 3s ease-in-out infinite;
+    }
+
+    .intro-title {
+      margin: 6px 0 10px;
+      font-size: clamp(30px, 5vw, 52px);
+      color: var(--dorado);
+      text-shadow: 0 0 14px rgba(255, 204, 0, 0.85);
+    }
+
+    .intro-text {
+      margin-top: 20px;
+      font-size: clamp(18px, 2.5vw, 26px);
+      text-shadow: 0 0 10px rgba(255,0,0,0.9);
+      color: var(--blanco);
+    }
+
+    .intro-sub {
+      margin-top: 12px;
+      font-size: 15px;
+      opacity: 0.9;
+      color: #f7f7f7;
+    }
+
+    .content {
+      display: none;
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      transition: opacity 1s ease, transform 1s ease;
+      max-width: 720px;
+      margin: 40px auto 70px;
+      background: var(--glass);
+      border: 4px solid var(--rojo);
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: 0 0 40px rgba(255, 0, 0, 0.4);
+      position: relative;
+      z-index: 2;
+    }
+
+    .content::before {
+      content: "🕸️";
+      position: absolute;
+      top: -20px;
+      right: 18px;
+      font-size: 40px;
+      opacity: 0.8;
+      transform: rotate(12deg);
+    }
+
+    h1 {
+      color: var(--dorado);
+      text-align: center;
+      text-shadow: 0 0 15px var(--rojo);
+      margin-top: 10px;
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    p { line-height: 1.65; font-size: 1.04rem; }
+
+    .versiculo {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 22px;
+      border-radius: 15px;
+      margin: 26px 0;
+      border-left: 6px solid var(--dorado);
+      font-style: italic;
+      box-shadow: inset 0 0 15px rgba(255,255,255,0.04);
+    }
+
+    .cristiano {
+      color: var(--dorado);
+      text-align: center;
+      margin: 24px 0;
+      font-weight: 500;
+    }
+
+    .lista-bendiciones {
+      background: rgba(255, 204, 0, 0.09);
+      padding: 22px;
+      border-radius: 15px;
+      margin: 25px 0;
+      border: 1px solid rgba(255, 204, 0, 0.2);
+    }
+
+    .lista-bendiciones ul { margin: 14px 0 0 0; padding-left: 20px; }
+    .lista-bendiciones li { margin: 10px 0; }
+
+    .spidey-line {
+      margin: 25px 0 10px;
+      text-align: center;
+      color: var(--dorado);
+      font-weight: bold;
+      font-size: 1.05rem;
+      text-shadow: 0 0 10px rgba(255,204,0,0.4);
+    }
+
+    .bendicion-box {
+      margin: 28px 0;
+      padding: 22px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,204,0,0.12), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255,204,0,0.24);
+      box-shadow: 0 0 18px rgba(255,204,0,0.10);
+    }
+
+    .bendicion-title {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dorado);
+      margin-bottom: 12px;
+    }
+
+    .bendicion-text { text-align: center; font-size: 1.04rem; margin-bottom: 8px; }
+    .bendicion-ref { text-align: center; font-size: 0.95rem; opacity: 0.85; color: #f4e8a8; }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-size: 15px;
+    }
+
+    .btn:hover { transform: translateY(-2px) scale(1.03); }
+    .btn-primary { background: var(--rojo); color: white; box-shadow: 0 0 18px rgba(200,16,46,0.5); }
+    .btn-secondary { background: var(--azul); color: white; box-shadow: 0 0 18px rgba(0,48,135,0.5); }
+    .btn-gold { background: var(--dorado); color: #111; box-shadow: 0 0 18px rgba(255,204,0,0.4); }
+
+    .footer-note { text-align: center; margin-top: 20px; font-size: 0.92rem; opacity: 0.85; }
+    .small-note { text-align: center; margin-top: 10px; font-size: 0.85rem; opacity: 0.75; }
+
+
+    @keyframes migueGlow {
+      0% {
+        transform: scale(1);
+        text-shadow:
+          0 0 8px rgba(255,255,255,0.95),
+          0 0 18px rgba(255,204,0,0.95),
+          0 0 32px rgba(200,16,46,0.85),
+          0 0 52px rgba(0,48,135,0.75);
+      }
+      100% {
+        transform: scale(1.05);
+        text-shadow:
+          0 0 12px rgba(255,255,255,1),
+          0 0 28px rgba(255,204,0,1),
+          0 0 44px rgba(200,16,46,0.95),
+          0 0 72px rgba(0,48,135,0.9);
+      }
+    }
+
+    @keyframes migueFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulse {
+      0% { transform: translateX(-50%) scale(1); text-shadow: 0 0 10px #ff0000; }
+      50% { transform: translateX(-50%) scale(1.16); text-shadow: 0 0 25px #ff0000; }
+      100% { transform: translateX(-50%) scale(1); text-shadow: 0 0 10px #ff0000; }
+    }
+
+    @keyframes floatCake {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes countdownPop {
+      0% { opacity: 0; transform: scale(0.4); }
+      20% { opacity: 1; transform: scale(1.15); }
+      45% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.6); }
+    }
+
+    @media (max-width: 768px) {
+      .content { margin: 20px 14px 60px; padding: 24px; }
+      .music-btn { top: 12px; right: 12px; padding: 10px 13px; font-size: 14px; }
+      .cake-container { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="flash" id="flash"></div>
+
+  <div class="countdown-overlay" id="countdownOverlay">
+    <div class="countdown-number" id="countdownNumber">3</div>
+    <div class="countdown-text">Prepárate, Migue… 🕷️</div>
+  </div>
+
+  <audio id="boomSound" src="audio/boom.wav" preload="auto"></audio>
+  <audio id="bgMusic" src="audio/fondo.wav" loop preload="auto"></audio>
+
+  <button class="music-btn" id="musicBtn">🎵 Activar música</button>
+
+  <section class="intro" id="intro">
+    <div class="spiderman-logo">🕷️</div>
+
+    <div class="cake-container">
+      <div class="migue-name">MIGUE</div>
+      <div class="intro-title">¡Migue, hoy es tu día! 🎉</div>
+      <div class="cake" id="cake">🎂</div>
+      <p class="intro-text">Toca el pastel... ¡y se viene algo épico!</p>
+      <p class="intro-sub">Cuenta regresiva + explosión + carta sorpresa 🕸️</p>
+    </div>
+  </section>
+
+  <main class="content" id="content">
+    <h1>🕸️ ¡Feliz Cumpleaños, <span class="migue-name" style="font-size: inherit; letter-spacing: 1px; margin: 0; text-transform:none; display:inline-block;">Migue</span>! 🕷️🎉</h1>
+
+    <p><strong>¡Ey Migue!</strong></p>
+
+    <p>
+      Hoy celebramos que Dios te regaló un año más de vida. Gracias por ser ese amigo fiel,
+      con buen corazón y que siempre camina con buena vibra. Eres como un Spider-Man en la vida real:
+      fuerte, valiente y con el apoyo del mejor héroe... nuestro Señor Jesús.
+    </p>
+
+    <div class="versiculo">
+      <strong>«Todo lo puedo en Cristo que me fortalece.»</strong><br>
+      <small>Filipenses 4:13</small>
+    </div>
+
+    <p class="cristiano">
+      Que este nuevo año de vida lo pongas en las manos de Dios. Que Él te dé sabiduría,
+      protección y bendiciones abundantes. Recuerda que con Cristo a tu lado, puedes enfrentar
+      cualquier cosa que venga, ya sea una telaraña complicada o una gran victoria.
+    </p>
+
+    <div class="bendicion-box">
+      <div class="bendicion-title">🌟 Bendición del día</div>
+      <div class="bendicion-text" id="randomVerseText">Dios tiene algo hermoso preparado para ti hoy.</div>
+      <div class="bendicion-ref" id="randomVerseRef">Referencia: Jeremías 29:11</div>
+    </div>
+
+    <div class="lista-bendiciones">
+      <strong>Que Dios te conceda este año puras cosas buenas y épicas:</strong>
+      <ul>
+        <li>💪 Salud y fuerza espiritual</li>
+        <li>😂 Momentos de mucha risa y alegría</li>
+        <li>✈️ Aventuras bajo la guía de Dios</li>
+        <li>❤️ Amor familiar y amistades que edifiquen</li>
+        <li>🏆 Logros que glorifiquen su nombre</li>
+        <li>🌟 Bendiciones y paz que sobrepasen todo entendimiento</li>
+      </ul>
+    </div>
+
+    <p class="spidey-line">
+      "Un gran poder conlleva una gran responsabilidad"… y Dios ha puesto un gran propósito en ti. 🕷️🙏
+    </p>
+
+    <p style="text-align:center; font-size:1.12em;">
+      Disfruta tu día al máximo, come pastel, celebra con gratitud y recuerda siempre que Dios
+      tiene grandes planes para ti. ¡Eres bendecido y muy querido!
+    </p>
+
+    <p style="text-align:center; margin-top:30px; font-size:1.25em;">
+      <strong>¡Feliz Cumpleaños, Migue! 🕸️🙏</strong><br>
+      Que el Señor te bendiga y te guarde siempre.<br>
+      <span style="opacity:.9; font-size: .95em;">Alexander</span>
+    </p>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="shareWhatsApp()">📲 Compartir por WhatsApp</button>
+      <button class="btn btn-secondary" onclick="replayExperience()">🔁 Volver a ver</button>
+      <button class="btn btn-gold" onclick="toggleMusic()">🎵 Música On/Off</button>
+    </div>
+
+    <p class="footer-note">Hecho con cariño, fe y un toque arácnido. 🕷️✨</p>
+    <p class="small-note">Abre este archivo como página web o súbelo a GitHub Pages para compartirlo por enlace.</p>
+  </main>
+
+  <script>
+    const cake = document.getElementById('cake');
+    const intro = document.getElementById('intro');
+    const content = document.getElementById('content');
+    const flash = document.getElementById('flash');
+    const boomSound = document.getElementById('boomSound');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const countdownOverlay = document.getElementById('countdownOverlay');
+    const countdownNumber = document.getElementById('countdownNumber');
+    const randomVerseText = document.getElementById('randomVerseText');
+    const randomVerseRef = document.getElementById('randomVerseRef');
+
+    let musicPlaying = false;
+    let experienceStarted = false;
+
+    const blessings = [
+      { text: "Dios puede darte fuerzas nuevas para cada reto y cada victoria de este nuevo año.", ref: "Isaías 40:31" },
+      { text: "El Señor puede guiar tus pasos y abrir caminos llenos de propósito para tu vida.", ref: "Proverbios 3:5-6" },
+      { text: "Dios tiene planes de bien para ti, llenos de esperanza y futuro.", ref: "Jeremías 29:11" },
+      { text: "Cristo puede darte ánimo y fortaleza para seguir adelante con valentía.", ref: "Filipenses 4:13" },
+      { text: "La paz de Dios puede guardar tu corazón y tu mente en todo tiempo.", ref: "Filipenses 4:7" },
+      { text: "El amor y la bondad de Dios pueden acompañarte todos los días de tu vida.", ref: "Salmo 23:6" },
+      { text: "Dios puede ser tu refugio, tu fuerza y tu ayuda en cada momento.", ref: "Salmo 46:1" },
+      { text: "El Señor puede bendecirte y guardarte hoy, mañana y siempre.", ref: "Números 6:24" }
+    ];
+
+    function showRandomBlessing() {
+      const randomIndex = Math.floor(Math.random() * blessings.length);
+      const selected = blessings[randomIndex];
+      randomVerseText.textContent = selected.text;
+      randomVerseRef.textContent = "Referencia: " + selected.ref;
+    }
+
+    showRandomBlessing();
+
+    musicBtn.addEventListener('click', async () => {
+      await toggleMusic();
+    });
+
+    async function toggleMusic() {
+      try {
+        if (!musicPlaying) {
+          bgMusic.volume = 0.35;
+          await bgMusic.play();
+          musicPlaying = true;
+          musicBtn.textContent = '🔇 Pausar música';
+        } else {
+          bgMusic.pause();
+          musicPlaying = false;
+          musicBtn.textContent = '🎵 Activar música';
+        }
+      } catch (error) {
+        console.log('No se pudo reproducir la música todavía:', error);
+      }
+    }
+
+    cake.addEventListener('click', async () => {
+      if (experienceStarted) return;
+      experienceStarted = true;
+
+      if (!musicPlaying) {
+        try {
+          bgMusic.volume = 0.35;
+          await bgMusic.play();
+          musicPlaying = true;
+          musicBtn.textContent = '🔇 Pausar música';
+        } catch (e) {
+          console.log('La música no pudo reproducirse automáticamente.');
+        }
+      }
+
+      await runCountdown();
+      explodeCake();
+    });
+
+    async function runCountdown() {
+      countdownOverlay.style.display = 'flex';
+      const steps = ['3', '2', '1', 'BOOM!'];
+
+      for (let i = 0; i < steps.length; i++) {
+        countdownNumber.textContent = steps[i];
+        countdownNumber.style.animation = 'none';
+        countdownNumber.offsetHeight;
+        countdownNumber.style.animation = 'countdownPop 0.75s ease forwards';
+
+        if (steps[i] === 'BOOM!') {
+          countdownNumber.style.color = '#ffffff';
+          countdownNumber.style.textShadow = '0 0 14px rgba(255,255,255,0.95), 0 0 40px rgba(200,16,46,0.9)';
+        } else {
+          countdownNumber.style.color = '#ffcc00';
+          countdownNumber.style.textShadow = '0 0 15px rgba(255, 204, 0, 0.9), 0 0 35px rgba(200,16,46,0.8), 0 0 60px rgba(0,48,135,0.7)';
+        }
+
+        await wait(700);
+      }
+
+      countdownOverlay.style.display = 'none';
+    }
+
+    async function explodeCake() {
+      try {
+        boomSound.currentTime = 0;
+        boomSound.volume = 0.95;
+        await boomSound.play();
+      } catch (e) {
+        console.log('No se pudo reproducir el boom.');
+      }
+
+      cake.style.transition = 'all 0.65s ease';
+      cake.style.transform = 'scale(2.8) rotate(25deg)';
+      cake.style.opacity = '0';
+
+      createFlash();
+      createSpiderExplosion();
+      createFloatingWebs();
+
+      setTimeout(() => {
+        intro.style.opacity = '0';
+
+        setTimeout(() => {
+          intro.style.display = 'none';
+          content.style.display = 'block';
+
+          setTimeout(() => {
+            content.style.opacity = '1';
+            content.style.transform = 'translateY(0) scale(1)';
+          }, 50);
+        }, 1100);
+      }, 900);
+    }
+
+    function createFlash() {
+      flash.animate([
+        { opacity: 0 },
+        { opacity: 0.96, offset: 0.2 },
+        { opacity: 0.15, offset: 0.6 },
+        { opacity: 0 }
+      ], { duration: 650, easing: 'ease-out' });
+    }
+
+    function createSpiderExplosion() {
+      const colors = ['#c8102e', '#003087', '#ffcc00', '#ffffff', '#ffd700'];
+
+      for (let i = 0; i < 220; i++) {
+        const particle = document.createElement('div');
+        const size = Math.random() * 12 + 5;
+        particle.style.position = 'fixed';
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.borderRadius = '50%';
+        particle.style.left = '50%';
+        particle.style.top = '48%';
+        particle.style.zIndex = '2500';
+        particle.style.pointerEvents = 'none';
+        particle.style.boxShadow = '0 0 10px rgba(255,255,255,0.35)';
+        document.body.appendChild(particle);
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 480 + 120;
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+
+        particle.animate([
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: `translate(${x}px, ${y}px) scale(0.15)`, opacity: 0 }
+        ], {
+          duration: 1000 + Math.random() * 1000,
+          easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)'
+        });
+
+        setTimeout(() => particle.remove(), 2400);
+      }
+    }
+
+    function createFloatingWebs() {
+      for (let i = 0; i < 28; i++) {
+        const web = document.createElement('div');
+        web.textContent = '🕸️';
+        web.style.position = 'fixed';
+        web.style.fontSize = (Math.random() * 18 + 20) + 'px';
+        web.style.left = Math.random() * 100 + 'vw';
+        web.style.top = '-60px';
+        web.style.zIndex = '2400';
+        web.style.pointerEvents = 'none';
+        web.style.userSelect = 'none';
+        document.body.appendChild(web);
+
+        const rotate = Math.random() * 1080 - 540;
+        const drift = Math.random() * 120 - 60;
+
+        web.animate([
+          { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+          { transform: `translate(${drift}px, ${window.innerHeight + 120}px) rotate(${rotate}deg)`, opacity: 0 }
+        ], {
+          duration: 1800 + Math.random() * 1600,
+          easing: 'linear'
+        });
+
+        setTimeout(() => web.remove(), 3600);
+      }
+    }
+
+    function replayExperience() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => location.reload(), 300);
+    }
+
+    function shareWhatsApp() {
+      const currentUrl = window.location.href;
+      const isWeb = currentUrl.startsWith('http://') || currentUrl.startsWith('https://');
+      const text = isWeb
+        ? `🕷️ Mira esta sorpresa épica de cumpleaños para Migue 🎉🕸️ ${currentUrl}`
+        : `🕷️ Te quiero compartir una sorpresa épica de cumpleaños para Migue 🎉🕸️ (Súbela a GitHub Pages para compartirla como enlace)`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function wait(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+  </script>
+</body>
+</html>
